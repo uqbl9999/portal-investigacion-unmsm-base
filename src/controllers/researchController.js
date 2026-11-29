@@ -1,3 +1,5 @@
+const Perfil = require('../modules/usuario/perfil');
+
 /**
  * Componente de la capa de negocio que procesa las reglas 
  * planteadas en el laboratorio. 
@@ -7,7 +9,7 @@
 
 class ResearchController {
     constructor(reniecGateway) {
-        this.reniecGateway = reniecGateway;
+        this.perfil = new Perfil(reniecGateway);
         this.isSaveButtonEnabled = true;
         this.systemMessage = "";
         this.articleStatus = "Nuevo";
@@ -15,7 +17,7 @@ class ResearchController {
 
     async registerCoauthor(dni) {
         try {
-            const result = await this.reniecGateway.validateDni(dni);
+            const result = await this.perfil.validarIdentidad(dni);
 
             if (!result.found) {
                 this.isSaveButtonEnabled = false;
