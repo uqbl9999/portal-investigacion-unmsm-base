@@ -6,7 +6,7 @@ const esquema = readFileSync(
     join(__dirname, '../../../migrations/001-investigacion.sql'),
     'utf8'
 );
-const codigoRenacyt = /^[A-Za-z0-9]+$/;
+const codigoRenacyt = /^[A-Za-z0-9]+(?![\s\S])/;
 
 function abrirRegistro(ruta = process.env.RESEARCH_DB_PATH ?? './investigacion.sqlite') {
     const db = new DatabaseSync(ruta);
@@ -16,7 +16,7 @@ function abrirRegistro(ruta = process.env.RESEARCH_DB_PATH ?? './investigacion.s
 
     return {
         registrar(nombre, renacyt, facultad) {
-            if (typeof renacyt !== 'string' || !codigoRenacyt.test(renacyt) || renacyt.trim() !== renacyt) {
+            if (typeof renacyt !== 'string' || !codigoRenacyt.test(renacyt)) {
                 throw new TypeError('Código RENACYT inválido');
             }
             insertar.run(nombre, renacyt, facultad);

@@ -26,7 +26,7 @@ Given('the RENIEC external service is currently down', function () {
     gateway.forceResponseStatus(500);
 });
 
-When('the system requests validation from the RENIEC external API', async function () {
+When('the system requests validation from the external API', async function () {
     await controller.registerCoauthor(targetDni);
 });
 
