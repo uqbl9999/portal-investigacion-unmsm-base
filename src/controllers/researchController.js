@@ -1,4 +1,4 @@
-const Perfil = require('../modules/usuario/perfil');
+const Perfil = require('../modules/investigador_principal/investigador');
 
 /**
  * Componente de la capa de negocio que procesa las reglas 
