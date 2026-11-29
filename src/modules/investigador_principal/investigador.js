@@ -1,5 +1,5 @@
 // El perfil del investigador consulta el registro de identidad mediante el gateway.
-class Perfil {
+class InvestigadorPrincipal {
     constructor(gateway) {
         this.gateway = gateway;
     }
@@ -9,4 +9,4 @@ class Perfil {
     }
 }
 
-module.exports = Perfil;
+module.exports = InvestigadorPrincipal;

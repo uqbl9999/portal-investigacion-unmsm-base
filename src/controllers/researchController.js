@@ -1,4 +1,4 @@
-const Perfil = require('../modules/investigador_principal/investigador');
+const InvestigadorPrincipal = require('../modules/investigador_principal/investigador');
 
 /**
  * Componente de la capa de negocio que procesa las reglas 
@@ -9,7 +9,7 @@ const Perfil = require('../modules/investigador_principal/investigador');
 
 class ResearchController {
     constructor(reniecGateway) {
-        this.perfil = new Perfil(reniecGateway);
+        this.perfil = new InvestigadorPrincipal(reniecGateway);
         this.isSaveButtonEnabled = true;
         this.systemMessage = "";
         this.articleStatus = "Nuevo";
